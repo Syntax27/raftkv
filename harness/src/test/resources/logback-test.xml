@@ -1,0 +1,12 @@
+<configuration>
+  <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%d{HH:mm:ss.SSS} %-5level %logger{0} %msg%n</pattern>
+    </encoder>
+  </appender>
+  <!-- The simulator runs hundreds of clusters; Raft's own logging would drown the output. -->
+  <logger name="dev.pratham.raftkv" level="ERROR"/>
+  <root level="WARN">
+    <appender-ref ref="STDOUT"/>
+  </root>
+</configuration>
