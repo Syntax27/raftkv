@@ -1,0 +1,5 @@
+election_min_ms,election_max_ms,metric,trials,median_ms,p90_ms,p99_ms,max_ms,min_ms
+150,300,election,100,213,278,499,518,166
+150,300,failover,100,252,324,570,598,170
+300,600,election,100,404,550,596,603,313
+300,600,failover,100,451,590,634,649,321

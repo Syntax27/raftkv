@@ -1,0 +1,231 @@
+### :bench:writeLatency -PbenchArgs=--fsync always --concurrency 1,4,16,64
+write latency: fsync=always, 128 B values, Windows 11 10.0, 28 hardware threads, Java 25.0.1
+concurrency   1:     1375 ops/s  p50 0.69 ms  p95 0.96 ms  p99 1.16 ms  max 17.62 ms  errors 0
+concurrency   4:     3475 ops/s  p50 1.10 ms  p95 1.45 ms  p99 1.85 ms  max 25.06 ms  errors 0
+concurrency  16:    10040 ops/s  p50 1.49 ms  p95 2.04 ms  p99 4.21 ms  max 33.60 ms  errors 0
+concurrency  64:    20070 ops/s  p50 2.92 ms  p95 5.58 ms  p99 6.48 ms  max 55.78 ms  errors 0
+### :bench:writeLatency -PbenchArgs=--fsync never --concurrency 1,4,16,64
+write latency: fsync=never, 128 B values, Windows 11 10.0, 28 hardware threads, Java 25.0.1
+concurrency   1:     2577 ops/s  p50 0.37 ms  p95 0.51 ms  p99 0.67 ms  max 17.42 ms  errors 0
+concurrency   4:     6350 ops/s  p50 0.60 ms  p95 0.80 ms  p99 0.99 ms  max 24.11 ms  errors 0
+concurrency  16:    16305 ops/s  p50 0.90 ms  p95 1.18 ms  p99 3.78 ms  max 68.29 ms  errors 0
+concurrency  64:    27761 ops/s  p50 2.07 ms  p95 4.85 ms  p99 5.81 ms  max 185.22 ms  errors 0
+### :bench:readLatency -PbenchArgs=--mode log --concurrency 1,16
+read latency: read.mode=log, fsync=always, Windows 11 10.0, 28 hardware threads, Java 25.0.1
+concurrency   1:     1308 ops/s  p50 0.73 ms  p95 1.00 ms  p99 1.19 ms  max 67.46 ms
+concurrency  16:    10262 ops/s  p50 1.48 ms  p95 1.96 ms  p99 3.07 ms  max 23.95 ms
+### :bench:readLatency -PbenchArgs=--mode readindex --concurrency 1,16
+read latency: read.mode=readindex, fsync=always, Windows 11 10.0, 28 hardware threads, Java 25.0.1
+concurrency   1:     3103 ops/s  p50 0.31 ms  p95 0.44 ms  p99 0.59 ms  max 6.76 ms
+concurrency  16:    25608 ops/s  p50 0.61 ms  p95 0.77 ms  p99 0.89 ms  max 4.62 ms
+### :bench:electionTime -PbenchArgs=--trials 100 --election 150-300
+failover: election timeout [150, 300] ms, heartbeat 50 ms, 100 trials, Windows 11 10.0, 28 hardware threads, Java 25.0.1
+trial   1: killed leader 2, election 209 ms, failover 278 ms
+trial   2: killed leader 3, election 222 ms, failover 278 ms
+trial   3: killed leader 1, election 267 ms, failover 288 ms
+trial   4: killed leader 2, election 248 ms, failover 274 ms
+trial   5: killed leader 3, election 246 ms, failover 288 ms
+trial   6: killed leader 1, election 185 ms, failover 220 ms
+trial   7: killed leader 2, election 499 ms, failover 570 ms
+trial   8: killed leader 1, election 289 ms, failover 322 ms
+trial   9: killed leader 2, election 193 ms, failover 197 ms
+trial  10: killed leader 3, election 259 ms, failover 272 ms
+trial  11: killed leader 2, election 226 ms, failover 255 ms
+trial  12: killed leader 3, election 280 ms, failover 299 ms
+trial  13: killed leader 2, election 226 ms, failover 233 ms
+trial  14: killed leader 3, election 191 ms, failover 188 ms
+trial  15: killed leader 1, election 213 ms, failover 265 ms
+trial  16: killed leader 3, election 274 ms, failover 352 ms
+trial  17: killed leader 2, election 177 ms, failover 205 ms
+trial  18: killed leader 3, election 374 ms, failover 404 ms
+trial  19: killed leader 1, election 187 ms, failover 218 ms
+trial  20: killed leader 3, election 169 ms, failover 223 ms
+trial  21: killed leader 2, election 257 ms, failover 336 ms
+trial  22: killed leader 1, election 182 ms, failover 189 ms
+trial  23: killed leader 2, election 241 ms, failover 293 ms
+trial  24: killed leader 3, election 180 ms, failover 185 ms
+trial  25: killed leader 1, election 211 ms, failover 260 ms
+trial  26: killed leader 3, election 250 ms, failover 316 ms
+trial  27: killed leader 2, election 264 ms, failover 304 ms
+trial  28: killed leader 1, election 185 ms, failover 237 ms
+trial  29: killed leader 2, election 280 ms, failover 281 ms
+trial  30: killed leader 1, election 274 ms, failover 318 ms
+trial  31: killed leader 2, election 224 ms, failover 237 ms
+trial  32: killed leader 1, election 417 ms, failover 428 ms
+trial  33: killed leader 2, election 168 ms, failover 220 ms
+trial  34: killed leader 1, election 250 ms, failover 296 ms
+trial  35: killed leader 2, election 213 ms, failover 225 ms
+trial  36: killed leader 1, election 186 ms, failover 186 ms
+trial  37: killed leader 2, election 223 ms, failover 266 ms
+trial  38: killed leader 3, election 245 ms, failover 324 ms
+trial  39: killed leader 1, election 217 ms, failover 297 ms
+trial  40: killed leader 3, election 175 ms, failover 187 ms
+trial  41: killed leader 1, election 169 ms, failover 181 ms
+trial  42: killed leader 3, election 200 ms, failover 283 ms
+trial  43: killed leader 2, election 167 ms, failover 241 ms
+trial  44: killed leader 3, election 169 ms, failover 201 ms
+trial  45: killed leader 1, election 222 ms, failover 226 ms
+trial  46: killed leader 3, election 518 ms, failover 598 ms
+trial  47: killed leader 1, election 177 ms, failover 179 ms
+trial  48: killed leader 3, election 220 ms, failover 220 ms
+trial  49: killed leader 1, election 224 ms, failover 300 ms
+trial  50: killed leader 2, election 210 ms, failover 221 ms
+trial  51: killed leader 1, election 187 ms, failover 230 ms
+trial  52: killed leader 2, election 175 ms, failover 218 ms
+trial  53: killed leader 1, election 218 ms, failover 294 ms
+trial  54: killed leader 2, election 269 ms, failover 303 ms
+trial  55: killed leader 3, election 205 ms, failover 214 ms
+trial  56: killed leader 1, election 173 ms, failover 178 ms
+trial  57: killed leader 2, election 215 ms, failover 267 ms
+trial  58: killed leader 3, election 236 ms, failover 298 ms
+trial  59: killed leader 2, election 237 ms, failover 310 ms
+trial  60: killed leader 3, election 224 ms, failover 272 ms
+trial  61: killed leader 2, election 296 ms, failover 350 ms
+trial  62: killed leader 3, election 258 ms, failover 276 ms
+trial  63: killed leader 1, election 211 ms, failover 274 ms
+trial  64: killed leader 3, election 166 ms, failover 170 ms
+trial  65: killed leader 1, election 252 ms, failover 316 ms
+trial  66: killed leader 2, election 176 ms, failover 194 ms
+trial  67: killed leader 3, election 236 ms, failover 303 ms
+trial  68: killed leader 1, election 180 ms, failover 203 ms
+trial  69: killed leader 3, election 186 ms, failover 195 ms
+trial  70: killed leader 2, election 168 ms, failover 203 ms
+trial  71: killed leader 1, election 249 ms, failover 290 ms
+trial  72: killed leader 3, election 274 ms, failover 332 ms
+trial  73: killed leader 2, election 226 ms, failover 277 ms
+trial  74: killed leader 1, election 168 ms, failover 219 ms
+trial  75: killed leader 2, election 179 ms, failover 220 ms
+trial  76: killed leader 1, election 218 ms, failover 241 ms
+trial  77: killed leader 3, election 180 ms, failover 224 ms
+trial  78: killed leader 2, election 172 ms, failover 228 ms
+trial  79: killed leader 1, election 186 ms, failover 218 ms
+trial  80: killed leader 2, election 224 ms, failover 224 ms
+trial  81: killed leader 3, election 206 ms, failover 252 ms
+trial  82: killed leader 2, election 278 ms, failover 324 ms
+trial  83: killed leader 1, election 168 ms, failover 228 ms
+trial  84: killed leader 3, election 207 ms, failover 209 ms
+trial  85: killed leader 1, election 205 ms, failover 231 ms
+trial  86: killed leader 3, election 192 ms, failover 217 ms
+trial  87: killed leader 1, election 300 ms, failover 365 ms
+trial  88: killed leader 3, election 264 ms, failover 265 ms
+trial  89: killed leader 2, election 212 ms, failover 214 ms
+trial  90: killed leader 1, election 200 ms, failover 206 ms
+trial  91: killed leader 2, election 443 ms, failover 466 ms
+trial  92: killed leader 1, election 187 ms, failover 235 ms
+trial  93: killed leader 3, election 255 ms, failover 271 ms
+trial  94: killed leader 2, election 274 ms, failover 272 ms
+trial  95: killed leader 1, election 181 ms, failover 201 ms
+trial  96: killed leader 2, election 210 ms, failover 256 ms
+trial  97: killed leader 3, election 190 ms, failover 237 ms
+trial  98: killed leader 2, election 177 ms, failover 258 ms
+trial  99: killed leader 1, election 186 ms, failover 216 ms
+trial 100: killed leader 3, election 208 ms, failover 251 ms
+election ms: median 213  p90 278  p99 499  max 518  min 166
+failover ms: median 252  p90 324  p99 570  max 598  min 170
+### :bench:electionTime -PbenchArgs=--trials 100 --election 300-600
+failover: election timeout [300, 600] ms, heartbeat 50 ms, 100 trials, Windows 11 10.0, 28 hardware threads, Java 25.0.1
+trial   1: killed leader 1, election 405 ms, failover 468 ms
+trial   2: killed leader 3, election 545 ms, failover 625 ms
+trial   3: killed leader 1, election 550 ms, failover 593 ms
+trial   4: killed leader 3, election 522 ms, failover 545 ms
+trial   5: killed leader 1, election 370 ms, failover 414 ms
+trial   6: killed leader 2, election 510 ms, failover 559 ms
+trial   7: killed leader 1, election 579 ms, failover 582 ms
+trial   8: killed leader 2, election 372 ms, failover 437 ms
+trial   9: killed leader 1, election 398 ms, failover 440 ms
+trial  10: killed leader 2, election 336 ms, failover 372 ms
+trial  11: killed leader 3, election 504 ms, failover 536 ms
+trial  12: killed leader 2, election 407 ms, failover 451 ms
+trial  13: killed leader 1, election 313 ms, failover 375 ms
+trial  14: killed leader 3, election 319 ms, failover 321 ms
+trial  15: killed leader 1, election 355 ms, failover 387 ms
+trial  16: killed leader 2, election 470 ms, failover 511 ms
+trial  17: killed leader 3, election 407 ms, failover 456 ms
+trial  18: killed leader 2, election 446 ms, failover 541 ms
+trial  19: killed leader 3, election 360 ms, failover 373 ms
+trial  20: killed leader 2, election 332 ms, failover 336 ms
+trial  21: killed leader 3, election 413 ms, failover 442 ms
+trial  22: killed leader 1, election 589 ms, failover 597 ms
+trial  23: killed leader 2, election 429 ms, failover 429 ms
+trial  24: killed leader 1, election 335 ms, failover 425 ms
+trial  25: killed leader 2, election 394 ms, failover 458 ms
+trial  26: killed leader 1, election 436 ms, failover 502 ms
+trial  27: killed leader 2, election 379 ms, failover 429 ms
+trial  28: killed leader 1, election 354 ms, failover 397 ms
+trial  29: killed leader 2, election 477 ms, failover 506 ms
+trial  30: killed leader 3, election 431 ms, failover 492 ms
+trial  31: killed leader 1, election 387 ms, failover 387 ms
+trial  32: killed leader 2, election 323 ms, failover 334 ms
+trial  33: killed leader 3, election 512 ms, failover 545 ms
+trial  34: killed leader 1, election 394 ms, failover 489 ms
+trial  35: killed leader 2, election 363 ms, failover 369 ms
+trial  36: killed leader 3, election 603 ms, failover 634 ms
+trial  37: killed leader 2, election 390 ms, failover 401 ms
+trial  38: killed leader 1, election 431 ms, failover 488 ms
+trial  39: killed leader 2, election 355 ms, failover 395 ms
+trial  40: killed leader 3, election 508 ms, failover 560 ms
+trial  41: killed leader 2, election 436 ms, failover 495 ms
+trial  42: killed leader 1, election 497 ms, failover 518 ms
+trial  43: killed leader 3, election 391 ms, failover 445 ms
+trial  44: killed leader 1, election 415 ms, failover 450 ms
+trial  45: killed leader 2, election 524 ms, failover 541 ms
+trial  46: killed leader 3, election 356 ms, failover 381 ms
+trial  47: killed leader 2, election 386 ms, failover 469 ms
+trial  48: killed leader 1, election 357 ms, failover 417 ms
+trial  49: killed leader 2, election 478 ms, failover 517 ms
+trial  50: killed leader 1, election 325 ms, failover 335 ms
+trial  51: killed leader 2, election 317 ms, failover 406 ms
+trial  52: killed leader 3, election 497 ms, failover 525 ms
+trial  53: killed leader 2, election 369 ms, failover 378 ms
+trial  54: killed leader 1, election 322 ms, failover 372 ms
+trial  55: killed leader 2, election 404 ms, failover 450 ms
+trial  56: killed leader 1, election 371 ms, failover 461 ms
+trial  57: killed leader 3, election 346 ms, failover 357 ms
+trial  58: killed leader 2, election 339 ms, failover 373 ms
+trial  59: killed leader 1, election 360 ms, failover 416 ms
+trial  60: killed leader 3, election 440 ms, failover 504 ms
+trial  61: killed leader 2, election 565 ms, failover 603 ms
+trial  62: killed leader 3, election 360 ms, failover 436 ms
+trial  63: killed leader 1, election 460 ms, failover 519 ms
+trial  64: killed leader 3, election 417 ms, failover 427 ms
+trial  65: killed leader 1, election 439 ms, failover 482 ms
+trial  66: killed leader 3, election 381 ms, failover 419 ms
+trial  67: killed leader 2, election 398 ms, failover 461 ms
+trial  68: killed leader 3, election 506 ms, failover 590 ms
+trial  69: killed leader 2, election 551 ms, failover 618 ms
+trial  70: killed leader 1, election 365 ms, failover 397 ms
+trial  71: killed leader 3, election 418 ms, failover 490 ms
+trial  72: killed leader 2, election 550 ms, failover 561 ms
+trial  73: killed leader 3, election 387 ms, failover 452 ms
+trial  74: killed leader 2, election 342 ms, failover 354 ms
+trial  75: killed leader 1, election 526 ms, failover 551 ms
+trial  76: killed leader 2, election 447 ms, failover 517 ms
+trial  77: killed leader 1, election 355 ms, failover 378 ms
+trial  78: killed leader 2, election 413 ms, failover 496 ms
+trial  79: killed leader 3, election 317 ms, failover 324 ms
+trial  80: killed leader 2, election 481 ms, failover 510 ms
+trial  81: killed leader 1, election 392 ms, failover 433 ms
+trial  82: killed leader 3, election 375 ms, failover 384 ms
+trial  83: killed leader 2, election 568 ms, failover 619 ms
+trial  84: killed leader 3, election 348 ms, failover 415 ms
+trial  85: killed leader 2, election 385 ms, failover 400 ms
+trial  86: killed leader 1, election 340 ms, failover 421 ms
+trial  87: killed leader 3, election 572 ms, failover 603 ms
+trial  88: killed leader 1, election 373 ms, failover 374 ms
+trial  89: killed leader 2, election 387 ms, failover 402 ms
+trial  90: killed leader 3, election 329 ms, failover 349 ms
+trial  91: killed leader 1, election 559 ms, failover 585 ms
+trial  92: killed leader 3, election 444 ms, failover 519 ms
+trial  93: killed leader 2, election 571 ms, failover 649 ms
+trial  94: killed leader 3, election 483 ms, failover 526 ms
+trial  95: killed leader 1, election 345 ms, failover 414 ms
+trial  96: killed leader 2, election 460 ms, failover 489 ms
+trial  97: killed leader 1, election 596 ms, failover 611 ms
+trial  98: killed leader 3, election 377 ms, failover 383 ms
+trial  99: killed leader 1, election 416 ms, failover 433 ms
+trial 100: killed leader 2, election 469 ms, failover 544 ms
+election ms: median 404  p90 550  p99 596  max 603  min 313
+failover ms: median 451  p90 590  p99 634  max 649  min 321
+### processChaosTest
+PROCESS CHAOS PASSED
+done
