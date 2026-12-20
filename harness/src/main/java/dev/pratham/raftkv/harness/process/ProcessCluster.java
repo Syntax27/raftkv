@@ -2,6 +2,7 @@ package dev.pratham.raftkv.harness.process;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.URI;
@@ -14,11 +15,13 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -40,6 +43,7 @@ public final class ProcessCluster implements AutoCloseable {
     private final Map<Integer, Integer> adminPorts = new TreeMap<>();
     private final Map<Long, LinkProxy> proxies = new HashMap<>();
     private final Map<Integer, Process> processes = new TreeMap<>();
+    private final Set<Integer> usedPorts = new HashSet<>();
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofMillis(200)).build();
 
     /**
@@ -247,9 +251,23 @@ public final class ProcessCluster implements AutoCloseable {
         return ((long) from << 32) | to;
     }
 
-    private static int freePort() throws IOException {
-        try (ServerSocket s = new ServerSocket(0)) {
-            return s.getLocalPort();
+    /**
+     * A port that is free now, chosen below the OS ephemeral range (Linux 32768+, Windows 49152+).
+     * Asking the OS for port 0 and closing it races with every later ephemeral bind and outgoing
+     * connection, including this cluster's own proxies, and occasionally a node then fails to bind.
+     */
+    private int freePort() throws IOException {
+        for (int attempt = 0; attempt < 1_000; attempt++) {
+            int port = 20_000 + ThreadLocalRandom.current().nextInt(12_000);
+            if (!usedPorts.add(port)) {
+                continue;
+            }
+            try (ServerSocket s = new ServerSocket(port, 50, InetAddress.getLoopbackAddress())) {
+                return s.getLocalPort();
+            } catch (IOException taken) {
+                // In use or reserved; try another.
+            }
         }
+        throw new IOException("no free port found in 20000-31999");
     }
 }
